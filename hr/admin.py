@@ -5,6 +5,7 @@ from hr.models import (
     Department,
     Employee,
     Position,
+    Company,
 )
 
 
@@ -27,4 +28,17 @@ class PositionAdmin(admin.ModelAdmin):
 
 @admin.register(Employee)
 class EmployeeAdmin(admin.ModelAdmin):
-    list_display = ('username', 'position', 'hire_date',)
+    list_display = ('username', 'position', 'hire_date', 'phone_number',)
+    search_fields = ('username', 'first_name', 'last_name', 'email', 'phone_number')
+    list_filter = ('position', 'hire_date')
+
+
+@admin.register(Company)
+class CompanyAdmin(admin.ModelAdmin):
+    list_display = ('name', 'email', 'tax_code', 'address')
+
+    def has_add_permission(self, request):
+        return not Company.objects.exists()
+
+    def has_delete_permission(self, request, obj=None):
+        return False
