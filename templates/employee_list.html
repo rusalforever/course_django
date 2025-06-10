@@ -6,12 +6,13 @@
 <div class="container mt-4">
   <div class="row mb-3">
     <div class="col-md-12">
-        <a href="{% url 'employee_create' %}" class="btn btn-primary">Create New Employee</a>
+      <a href="{% url 'employee_create' %}" class="btn btn-primary">Create New Employee</a>
     </div>
   </div>
-  <form method="get">
-    <div class="input-group mb-3">
-      <input type="text" class="form-control" placeholder="search" name="search" value="{{ request.GET.search }}">
+
+  <form method="get" class="mb-3">
+    <div class="input-group">
+      <input type="text" class="form-control" placeholder="search" name="search" value="{{ search }}">
       <div class="input-group-append">
         <button class="btn btn-primary" type="submit">Filter</button>
       </div>
@@ -30,7 +31,7 @@
       </tr>
     </thead>
     <tbody>
-      {% for employee in employees %}
+      {% for employee in page_obj %}
       <tr>
         <td>{{ employee.username }}</td>
         <td>{{ employee.first_name }}</td>
@@ -38,14 +39,47 @@
         <td>{{ employee.email }}</td>
         <td>{{ employee.position.title }}</td>
         <td>
+          <a href="{% url 'detail' employee.pk %}" class="btn btn-info">View</a>
           {% if request.user.is_superuser %}
-          <a href="{% url 'employee_update' employee.pk %}" class="btn btn-primary">Update</a>
-          <a href="{% url 'employee_delete' employee.pk %}" class="btn btn-danger">Delete</a>
+            <a href="{% url 'employee_update' employee.pk %}" class="btn btn-primary">Update</a>
+            <a href="{% url 'employee_delete' employee.pk %}" class="btn btn-danger">Delete</a>
           {% endif %}
         </td>
       </tr>
       {% endfor %}
     </tbody>
   </table>
+
+  {% if page_obj.has_other_pages %}
+  <nav>
+    <ul class="pagination">
+      {% if page_obj.has_previous %}
+        <li class="page-item">
+          <a class="page-link" href="?page={{ page_obj.previous_page_number }}{% if search %}&search={{ search }}{% endif %}">Previous</a>
+        </li>
+      {% else %}
+        <li class="page-item disabled"><span class="page-link">Previous</span></li>
+      {% endif %}
+
+      {% for num in page_obj.paginator.page_range %}
+        {% if page_obj.number == num %}
+          <li class="page-item active"><span class="page-link">{{ num }}</span></li>
+        {% elif num > page_obj.number|add:"-3" and num < page_obj.number|add:"3" %}
+          <li class="page-item">
+            <a class="page-link" href="?page={{ num }}{% if search %}&search={{ search }}{% endif %}">{{ num }}</a>
+          </li>
+        {% endif %}
+      {% endfor %}
+
+      {% if page_obj.has_next %}
+        <li class="page-item">
+          <a class="page-link" href="?page={{ page_obj.next_page_number }}{% if search %}&search={{ search }}{% endif %}">Next</a>
+        </li>
+      {% else %}
+        <li class="page-item disabled"><span class="page-link">Next</span></li>
+      {% endif %}
+    </ul>
+  </nav>
+  {% endif %}
 </div>
 {% endblock %}
