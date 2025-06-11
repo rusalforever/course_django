@@ -1,4 +1,5 @@
 from django.contrib.auth.mixins import UserPassesTestMixin
+from django.core.paginator import Paginator
 from django.db.models import Q
 from django.shortcuts import (
     get_object_or_404,
@@ -15,22 +16,25 @@ from hr.models import Employee
 def user_is_superadmin(user) -> bool:
     return user.is_superuser
 
-
 class EmployeeListView(View):
     def get(self, request):
         search = request.GET.get("search", "")
+        page_number = request.GET.get("page", 1)
         employees = Employee.objects.all()
 
         if search:
             employees = employees.filter(
                 Q(first_name__icontains=search)
                 | Q(last_name__icontains=search)
-                | Q(position__title__icontains=search),
+                | Q(position__title__icontains=search)
+                | Q(email__icontains=search),
             )
 
-        context = {"employees": employees}
-        return render(request, "employee_list.html", context)
+        paginator = Paginator(employees, 10)
+        page_obj = paginator.get_page(page_number)
 
+        context = {"employees": page_obj, "search": search}
+        return render(request, "employee_list.html", context)
 
 class EmployeeCreateView(UserPassesTestMixin, View):
     def get(self, request):
@@ -78,3 +82,8 @@ class EmployeeDeleteView(UserPassesTestMixin, View):
 
     def test_func(self):
         return user_is_superadmin(self.request.user)
+
+class EmployeeInfoView(View):
+    def get(self, request, pk):
+        employee = get_object_or_404(Employee, pk=pk)
+        return render(request, template_name="employee_info.html", context={"employee": employee})
