@@ -10,6 +10,9 @@ from django.views import View
 
 from hr.forms import EmployeeForm
 from hr.models import Employee
+from django.core.paginator import Paginator
+
+from hr.views.function_views import employee_list
 
 
 def user_is_superadmin(user) -> bool:
@@ -25,12 +28,17 @@ class EmployeeListView(View):
             employees = employees.filter(
                 Q(first_name__icontains=search)
                 | Q(last_name__icontains=search)
-                | Q(position__title__icontains=search),
+                | Q(position__title__icontains=search)
+                | Q(email__icontains=search)
             )
 
         context = {"employees": employees}
         return render(request, "employee_list.html", context)
 
+        # paginator = Paginator(employees, 3)
+        # page_number = request.GET.get("page")
+        # page_obj = paginator.get_page(page_number)
+        # return render(request, "employee_list.html", {"employees": employees, "page_obj": page_obj})
 
 class EmployeeCreateView(UserPassesTestMixin, View):
     def get(self, request):
@@ -78,3 +86,10 @@ class EmployeeDeleteView(UserPassesTestMixin, View):
 
     def test_func(self):
         return user_is_superadmin(self.request.user)
+
+class EmployeeDetailView(View):
+    def get(self, request, pk):
+        employee = get_object_or_404(Employee, pk=pk)
+        return render(request, "detail.html", {"employee": employee})
+
+

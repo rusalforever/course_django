@@ -21,6 +21,7 @@ class EmployeeListView(ListView):
     model = Employee
     template_name = "employee_list.html"
     context_object_name = "employees"
+    paginate_by = 3
 
     def get_queryset(self):
         queryset = super().get_queryset()
@@ -62,3 +63,9 @@ class EmployeeDeleteView(UserPassesTestMixin, DeleteView):
 
     def test_func(self):
         return user_is_superadmin(self.request.user)
+
+
+class EmployeeDetailView(DetailView):
+    model = Employee
+    context_object_name = "employee"
+    template_name = "detail.html"
