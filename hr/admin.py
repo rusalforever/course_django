@@ -4,7 +4,7 @@ from django.core.exceptions import ValidationError
 from hr.models import (
     Department,
     Employee,
-    Position,
+    Position, Company,
 )
 
 
@@ -27,4 +27,9 @@ class PositionAdmin(admin.ModelAdmin):
 
 @admin.register(Employee)
 class EmployeeAdmin(admin.ModelAdmin):
-    list_display = ('username', 'position', 'hire_date',)
+    list_display = ('username', 'position', 'hire_date', 'phone_number')
+
+@admin.register(Company)
+class CompanyAdmin(admin.ModelAdmin):
+    def has_add_permission(self, request):
+        return not Company.objects.exists()

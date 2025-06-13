@@ -13,6 +13,7 @@ class Department(models.Model):
 
 class Position(models.Model):
     title = models.CharField(max_length=200)
+    job_description = models.CharField(max_length=600)
     department = models.ForeignKey('Department', on_delete=models.CASCADE)
     is_manager = models.BooleanField(default=False)
 
@@ -30,4 +31,24 @@ class Position(models.Model):
 class Employee(AbstractUser):
     hire_date = models.DateField(null=True, blank=True)
     birth_date = models.DateField(null=True, blank=True)
+    phone_number = models.CharField(max_length=15)
     position = models.ForeignKey('Position', on_delete=models.SET_NULL, null=True, blank=True)
+
+class Company(models.Model):
+    name = models.CharField(max_length=200)
+    address = models.CharField(max_length=400)
+    email = models.EmailField()
+    tax_code = models.CharField(max_length=10)
+
+    def __str__(self):
+        return self.name
+
+    def save(self, *args, **kwargs):
+        if not self.pk and Company.objects.exists():
+            raise ValidationError(f"Only one company can be created.")
+        return super(Company, self).save(*args, **kwargs)
+
+    @classmethod
+    def get_solo(cls):
+        """Get the single Company instance or create one if it doesn't exist."""
+        return cls.objects.first() or cls.objects.create()
