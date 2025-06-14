@@ -1,0 +1,34 @@
+{% extends "base.html" %}
+
+{% block content %}
+  <h1>Employee Profile: {{ employee.get_full_name|default:employee.username }}</h1>
+  <p><strong>Username:</strong> {{ employee.username }}</p>
+  <p><strong>First Name:</strong> {{ employee.first_name }}</p>
+  <p><strong>Last Name:</strong> {{ employee.last_name }}</p>
+  <p><strong>Email:</strong> {{ employee.email }}</p>
+  <p><strong>Hire Date:</strong> {{ employee.hire_date|date:"d.m.Y"|default:"Not specified" }}</p>
+  <p><strong>Birth Date:</strong> {{ employee.birth_date|date:"d.m.Y"|default:"Not specified" }}</p>
+
+  {% if employee.position %}
+    <h2>Position</h2>
+    <p><strong>Title:</strong> {{ employee.position.title }}</p>
+    <p><strong>Department:</strong> {{ employee.position.department.name }}</p>
+    <p><strong>Manager:</strong> {% if employee.position.is_manager %}Yes{% else %}No{% endif %}</p>
+  {% else %}
+    <p>Position not assigned.</p>
+  {% endif %}
+
+  {% if request.user.is_superuser %}
+    <h2>User Information</h2>
+    <p><strong>Staff Status:</strong> {% if employee.is_staff %}Yes{% else %}No{% endif %}</p>
+    <p><strong>Active:</strong> {% if employee.is_active %}Yes{% else %}No{% endif %}</p>
+    <p><strong>Date Joined:</strong> {{ employee.date_joined|date:"d.m.Y H:i" }}</p>
+    <p><strong>Last Login:</strong> {{ employee.last_login|date:"d.m.Y H:i"|default:"Never logged in" }}</p>
+  {% endif %}
+
+  <a href="{% url 'employee_list' %}" class="btn btn-secondary">Back to List</a>
+  {% if perms.hr.change_employee %}
+    <a href="{% url 'employee_update' employee.pk %}" class="btn btn-primary">Edit</a>
+    <a href="{% url 'employee_delete' employee.pk %}" class="btn btn-danger">Delete</a>
+  {% endif %}
+{% endblock %}

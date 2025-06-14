@@ -63,3 +63,9 @@ class EmployeeDeleteView(UserPassesTestMixin, DeleteView):
 
     def test_func(self):
         return user_is_superadmin(self.request.user)
+
+
+class EmployeeDetailView(DetailView):
+    model = Employee
+    template_name = "detail.html"
+    context_object_name = "employee"
