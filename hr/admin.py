@@ -27,4 +27,5 @@ class PositionAdmin(admin.ModelAdmin):
 
 @admin.register(Employee)
 class EmployeeAdmin(admin.ModelAdmin):
-    list_display = ("username", "position", "hire_date")
+    list_display = ("first_name", "last_name", "position", "hire_date", "email")
+    search_fields = ("first_name", "last_name", "position__title", "email")

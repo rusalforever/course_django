@@ -7,6 +7,7 @@ from django.shortcuts import (
 )
 from django.urls import reverse
 from django.views import View
+from django.core.paginator import Paginator
 
 from hr.forms import EmployeeForm
 from hr.models import Employee
@@ -19,16 +20,26 @@ def user_is_superadmin(user) -> bool:
 class EmployeeListView(View):
     def get(self, request):
         search = request.GET.get("search", "")
-        employees = Employee.objects.all()
+        employees_qs = Employee.objects.all().order_by('last_name', 'first_name') # Додаємо сортування
 
         if search:
-            employees = employees.filter(
+            employees_qs = employees_qs.filter(
                 Q(first_name__icontains=search)
                 | Q(last_name__icontains=search)
-                | Q(position__title__icontains=search),
+                | Q(position__title__icontains=search)
+                | Q(email__icontains=search),
             )
 
-        context = {"employees": employees}
+        paginator = Paginator(employees_qs, 10)
+        page_number = request.GET.get('page')
+        page_obj = paginator.get_page(page_number)
+
+        context = {
+            "employees": page_obj.object_list,
+            "page_obj": page_obj,
+            "is_paginated": page_obj.has_other_pages(),
+            "search": search,
+        }
         return render(request, "employee_list.html", context)
 
 
@@ -52,7 +63,7 @@ class EmployeeUpdateView(UserPassesTestMixin, View):
     def get(self, request, pk):
         employee = get_object_or_404(Employee, pk=pk)
         form = EmployeeForm(instance=employee)
-        return render(request, "employee_form.html", {"form": form})
+        return render(request, "employee_form.html", {"form": form, "employee": employee}) # Додано employee для заголовку форми
 
     def post(self, request, pk):
         employee = get_object_or_404(Employee, pk=pk)
@@ -60,7 +71,7 @@ class EmployeeUpdateView(UserPassesTestMixin, View):
         if form.is_valid():
             form.save()
             return redirect(reverse("employee_list"))
-        return render(request, "employee_form.html", {"form": form})
+        return render(request, "employee_form.html", {"form": form, "employee": employee}) # Додано employee
 
     def test_func(self):
         return user_is_superadmin(self.request.user)
@@ -78,3 +89,10 @@ class EmployeeDeleteView(UserPassesTestMixin, View):
 
     def test_func(self):
         return user_is_superadmin(self.request.user)
+
+
+class EmployeeDetailView(View):
+    def get(self, request, pk):
+        employee = get_object_or_404(Employee, pk=pk)
+        context = {"employee": employee}
+        return render(request, "detail.html", context)
