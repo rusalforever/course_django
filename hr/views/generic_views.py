@@ -21,6 +21,7 @@ class EmployeeListView(ListView):
     model = Employee
     template_name = "employee_list.html"
     context_object_name = "employees"
+    paginate_by = 10
 
     def get_queryset(self):
         queryset = super().get_queryset()
@@ -33,7 +34,7 @@ class EmployeeListView(ListView):
                 | Q(position__title__icontains=search)
                 | Q(email__icontains=search),
             )
-        return queryset
+        return queryset.order_by('last_name', 'first_name')
 
 
 class EmployeeCreateView(UserPassesTestMixin, CreateView):
