@@ -1,10 +1,10 @@
-from django.contrib import admin
+from django.contrib import admin, messages
 from django.core.exceptions import ValidationError
 
 from hr.models import (
     Department,
     Employee,
-    Position,
+    Position, Company,
 )
 
 
@@ -25,6 +25,18 @@ class PositionAdmin(admin.ModelAdmin):
             super().save_model(request, obj, form, change)
 
 
+@admin.register(Company)
+class CompanyAdmin(admin.ModelAdmin):
+    list_display = ('name', 'address', 'email', 'tax_code')
+
+    def save_model(self, request, obj, form, change):
+        try:
+            obj.save()
+        except ValidationError as e:
+            form.add_error(None, e)
+            self.message_user(request, 'Error: ' + str(e), messages.ERROR)
+
+
 @admin.register(Employee)
 class EmployeeAdmin(admin.ModelAdmin):
-    list_display = ('username', 'position', 'hire_date',)
+    list_display = ('username', 'position', 'hire_date', 'phone_number')
