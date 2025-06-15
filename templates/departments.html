@@ -1,0 +1,41 @@
+{% extends 'base.html' %}
+
+{% block content %}
+<div class="container mt-4">
+    <div class="row mb-3">
+        <h3>Departments: </h3>
+        <ul>
+            {% for department in departments %}
+                <li>{{ department }}</li>
+            {% endfor %}
+        </ul>
+    </div>
+    <div class="row mb-3">
+        <h3>Active positions is: {{ active_positions }}</h3>
+    </div>
+    <div class="row mb-3">
+        <h3>Positions or HR: </h3>
+        <ul>
+            {% for position in positions %}
+                <li>{{ position }}</li>
+            {% endfor %}
+        </ul>
+    </div>
+    <div class="row mb-3">
+        <h3>Departments with managers: </h3>
+        <ul>
+            {% for department in departments_managers %}
+                <li>{{ department.name }}</li>
+            {% endfor %}
+        </ul>
+    </div>
+    <div class="row mb-3">
+        <h3>Positions sorted: </h3>
+        <ul>
+            {% for position in positions_sorted %}
+                <li>title: {{ position.title }} is active: {{ position.is_active }}</li>
+            {% endfor %}
+        </ul>
+    </div>
+</div>
+{% endblock %}

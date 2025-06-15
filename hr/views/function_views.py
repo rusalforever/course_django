@@ -8,7 +8,7 @@ from django.shortcuts import (
 from django.urls import reverse
 
 from hr.forms import EmployeeForm
-from hr.models import Employee
+from hr.models import Employee, Department
 
 
 def user_is_superadmin(user) -> bool:

@@ -9,7 +9,7 @@ from django.urls import reverse
 from django.views import View
 
 from hr.forms import EmployeeForm
-from hr.models import Employee
+from hr.models import Employee, Department, Position
 
 
 def user_is_superadmin(user) -> bool:
@@ -78,3 +78,19 @@ class EmployeeDeleteView(UserPassesTestMixin, View):
 
     def test_func(self):
         return user_is_superadmin(self.request.user)
+
+class HomeworkQuerysets(View):
+    def get(self, request):
+        departments = Department.objects.filter(position__title__icontains='manager').order_by('name')
+        active_positions = Position.objects.filter(is_active=True).count()
+        positions = Position.objects.filter(Q(is_active=True) | Q(department__name__icontains='hr'))
+        departments_managers = Department.objects.filter(position__title__icontains='manager').values('name')
+        positions_sorted = Position.objects.all().order_by('title').values('title', 'is_active')
+        context = {
+            "departments": departments,
+            "active_positions": active_positions,
+            "positions": positions,
+            "departments_managers": departments_managers,
+            "positions_sorted": positions_sorted
+        }
+        return render(request, "departments.html", context)
