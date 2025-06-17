@@ -1,0 +1,29 @@
+{% extends 'base.html' %}
+
+{% block title %}Employee Details{% endblock title %}
+
+{% block content %}
+    <h5>User details</h5>
+    <div>Username: {{ employee.username }}</div>
+    <div>First name: {{ employee.first_name }}</div>
+    <div>Last name: {{ employee.last_name }}</div>
+    <div>Email: {{ employee.email }}</div>
+    <div>Staff: {{ employee.is_staff }}</div>
+    <div>Active: {{ employee.is_active }}</div>
+    <div>Joined: {{ employee.date_joined }}</div>
+    <br>
+    <h5>Position details</h5>
+        <div>Title: {{ employee.position.title }}</div>
+        <div>Department: {{ employee.position.department }}</div>
+        <div>Manager: {{ employee.position.is_manager }}</div>
+    <br>
+    <div>
+        {% if request.user.is_superuser %}
+          <a href="{% url 'employee_update' employee.pk %}" class="btn btn-primary">Update</a>
+          <a href="{% url 'employee_delete' employee.pk %}" class="btn btn-danger">Delete</a>
+        {% endif %}
+
+    </div>
+
+
+{% endblock %}
