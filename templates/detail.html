@@ -1,0 +1,57 @@
+{% extends 'base.html' %}
+
+{% block title %}Employee profile{% endblock title %}
+
+{% block content %}
+<div class="container mt-5">
+  <h2 class="mb-4">Employee profile</h2>
+
+  <div class="card">
+    <div class="card-body">
+      <h4 class="card-title">{{ object.first_name }} {{ object.last_name }}</h4>
+
+      <ul class="list-group list-group-flush">
+        <li class="list-group-item"><strong>Username:</strong> {{ object.username }}</li>
+        <li class="list-group-item"><strong>Email:</strong> {{ object.email }}</li>
+        <li class="list-group-item">
+          <strong>Position:</strong>
+          {% if object.position %}
+            {{ object.position.title }}
+            {% if object.position.is_manager %} <span class="badge bg-success">Manager</span>{% endif %}
+            <br><strong>Department:</strong> {{ object.position.department.name }}
+          {% else %}
+            <em>None</em>
+          {% endif %}
+        </li>
+        <li class="list-group-item"><strong>Hire date:</strong> {{ object.hire_date|date:"d.m.Y" }}</li>
+        <li class="list-group-item"><strong>Birth date:</strong> {{ object.birth_date|date:"d.m.Y" }}</li>
+        <li class="list-group-item">
+          <strong>Active:</strong>
+          {% if object.is_active %}
+            <span class="text-success">Yes</span>
+          {% else %}
+            <span class="text-danger">No</span>
+          {% endif %}
+        </li>
+        <li class="list-group-item">
+          <strong>Staff:</strong>
+          {% if object.is_staff %}
+            <span class="text-success">Yes</span>
+          {% else %}
+            <span class="text-muted">No</span>
+          {% endif %}
+        </li>
+        <li class="list-group-item"><strong>Date joined:</strong> {{ object.date_joined|date:"d.m.Y H:i" }}</li>
+      </ul>
+
+      <div class="mt-4">
+        {% if request.user.is_superuser %}
+          <a href="{% url 'employee_update' object.pk %}" class="btn btn-primary">Edit</a>
+          <a href="{% url 'employee_delete' object.pk %}" class="btn btn-danger">Delete</a>
+        {% endif %}
+        <a href="{% url 'employee_list' %}" class="btn btn-secondary">Back to list</a>
+      </div>
+    </div>
+  </div>
+</div>
+{% endblock %}

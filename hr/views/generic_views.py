@@ -19,6 +19,7 @@ def user_is_superadmin(user) -> bool:
 
 class EmployeeListView(ListView):
     model = Employee
+    paginate_by = 10
     template_name = "employee_list.html"
     context_object_name = "employees"
 
@@ -30,10 +31,15 @@ class EmployeeListView(ListView):
             queryset = queryset.filter(
                 Q(first_name__icontains=search)
                 | Q(last_name__icontains=search)
-                | Q(position__title__icontains=search),
+                | Q(position__title__icontains=search)
+                | Q(email__icontains=search),
             )
         return queryset
 
+
+class EmployeeDetailView(DetailView):
+    model = Employee
+    template_name = "detail.html"
 
 class EmployeeCreateView(UserPassesTestMixin, CreateView):
     model = Employee

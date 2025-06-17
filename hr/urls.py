@@ -1,12 +1,18 @@
 from django.urls import path
 
-# from hr.views import generic_views as views
-from hr.views import class_views as views
+from hr.views import generic_views as views
+# from hr.views import class_views as views
 
 urlpatterns = [
     path("employees/", views.EmployeeListView.as_view(), name="employee_list"),
     path(
         "employees/create/", views.EmployeeCreateView.as_view(), name="employee_create"
+    ),
+
+    path(
+        "employees/view/<int:pk>/",
+        views.EmployeeDetailView.as_view(),
+        name="employee_detail",
     ),
     path(
         "employees/update/<int:pk>/",
