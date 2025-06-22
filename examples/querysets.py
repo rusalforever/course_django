@@ -2,7 +2,8 @@ from django.db.models import (
     Count,
     Q,
 )
-from django.http import HttpResponse
+# from django.http import HttpResponse
+from django.shortcuts import render
 from hr.models import (
     Department,
     Position,
@@ -74,4 +75,25 @@ def querysets_examples(request):
     # JOINs в Django (LEFT OUTER JOIN приклад)
     left_joined = Department.objects.prefetch_related('positions').distinct()
 
-    return HttpResponse()
+def homework_querysets(request):
+    departments_with_manager_positions = Department.objects.filter(position__is_manager=True).order_by('name')
+
+    count_active_positions = Position.objects.filter(is_active=True).aggregate(num_active=Count('id'))
+
+    all_active_positions_or_hr = Position.objects.filter(is_active=True) | Position.objects.filter(
+        department__name='HR')
+
+    departments_with_manager_titles = Department.objects.filter(position__is_manager=True).values('name')
+
+    all_positions_by_title = Position.objects.values('title', 'is_active').order_by('title')
+
+    # return HttpResponse()
+
+    context = {
+        'departments_with_manager_positions': departments_with_manager_positions,
+        'count_active_positions': count_active_positions,
+        'all_active_positions_or_hr': all_active_positions_or_hr,
+        'departments_with_manager_titles': departments_with_manager_titles,
+        'all_positions_by_title': all_positions_by_title,
+    }
+    return render(request, 'querysets_hw.html', context)

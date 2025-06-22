@@ -6,7 +6,7 @@ from django.views.generic import (
     DeleteView,
     ListView,
     UpdateView,
-    DetailView,
+    # DetailView,
 )
 
 from hr.forms import EmployeeForm

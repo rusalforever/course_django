@@ -1,0 +1,39 @@
+{% extends 'base.html' %}
+
+ {% block title %}Homework Querysets{% endblock title %}
+
+ {% block content %}
+ <div class="container mt-4">
+   <h2>Homework Querysets</h2>
+
+   <h4>Departments with manager positions:</h4>
+   <ul>
+     {% for dep in departments_with_manager_positions %}
+       <li>{{ dep.name }}</li>
+     {% endfor %}
+   </ul>
+
+   <h4>Active position count: {{ count_active_positions.num_active }}</h4>
+
+   <h4>Inactive positions or HR:</h4>
+   <ul>
+     {% for pos in all_active_positions_or_hr %}
+       <li>{{ pos.title }} - {{ pos.department.name }}</li>
+     {% endfor %}
+   </ul>
+
+   <h4>Departments names with manager position:</h4>
+   <ul>
+     {% for item in departments_with_manager_titles %}
+       <li>{{ item.name }}</li>
+     {% endfor %}
+   </ul>
+
+   <h4>Positions activity status:</h4>
+   <ul>
+     {% for item in all_positions_by_title %}
+       <li>{{ item.title }} – {{ item.is_active }}</li>
+     {% endfor %}
+   </ul>
+ </div>
+ {% endblock %}
