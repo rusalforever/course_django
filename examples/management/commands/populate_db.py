@@ -25,7 +25,8 @@ class Command(BaseCommand):
                 title=fake.job(),
                 department=department,
                 # is_manager=random.choice([True, False]),
-                is_active=True
+                # is_active=True
+                is_active=random.choices([True, False], weights=[0.8, 0.2])[0]
             )
             positions.append(position)
 
