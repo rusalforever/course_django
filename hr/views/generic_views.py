@@ -68,29 +68,22 @@ class SalaryCalculatorView(UserIsAdminMixin, FormView):
     template_name = 'salary_calculator.html'
     form_class = SalaryForm
 
-    def get(self, request, *args, **kwargs):
-        form = SalaryForm()
-        return render(request, self.template_name, {'form': form})
+    def post(self, request, *args, **kwargs):
+        form = self.get_form()
+        calculated_salary = None
+        if form.is_valid():
+            cleaned_data = form.cleaned_data
+            employee = cleaned_data.get('employee')
+            calculator = CalculateMonthRateSalary(employee=employee)
+            days = {day: day_type for day, day_type in cleaned_data.items() if day.startswith(calculator.day_prefix)}
+            calculated_salary = calculator.calculate_salary(days_dict=days)
+
+        context = self.get_context_data(form=form, calculated_salary=calculated_salary)
+        return self.render_to_response(context)
 
     def get_context_data(self, **kwargs):
         context = super().get_context_data(**kwargs)
+        form = context.get('form')
+        if form:
+            context['day_fields'] = [field for field in form if field.name.startswith('day_')]
         return context
-
-    def form_valid(self, form):
-        cleaned_data = form.cleaned_data
-        employee = cleaned_data.get('employee')
-
-        calculator = CalculateMonthRateSalary(employee=employee)
-
-        days = {day: day_type for day, day_type in cleaned_data.items() if day.startswith(calculator.day_prefix)}
-
-        salary = calculator.calculate_salary(days_dict=days)
-
-        return render(
-            request=self.request,
-            template_name=self.template_name,
-            context={
-                'form': form,
-                'calculated_salary': salary,
-            },
-        )
