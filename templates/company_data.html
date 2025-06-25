@@ -1,0 +1,46 @@
+{% extends "base.html" %}
+
+{% block title %}Company Data{% endblock %}
+
+{% block content %}
+<div class="container mt-4">
+  <h2>Departments with Managers</h2>
+  <ul>
+    {% for dept in departments_with_managers %}
+      <li>{{ dept.name }}</li>
+    {% empty %}
+      <li>No departments found.</li>
+    {% endfor %}
+  </ul>
+
+  <h2>Active Positions Count</h2>
+  <p>{{ active_position_count }}</p>
+
+  <h2>Active or HR Department Positions</h2>
+  <ul>
+    {% for position in active_or_hr_positions %}
+      <li>{{ position.title }} ({{ position.department.name }})</li>
+    {% empty %}
+      <li>No positions found.</li>
+    {% endfor %}
+  </ul>
+
+  <h2>Department Names with Managers</h2>
+  <ul>
+    {% for dept in department_names_with_managers %}
+      <li>{{ dept.name }}</li>
+    {% empty %}
+      <li>No departments found.</li>
+    {% endfor %}
+  </ul>
+
+  <h2>Position Titles and Activity</h2>
+  <ul>
+    {% for pos in position_titles_and_activity %}
+      <li>{{ pos.title }} - {% if pos.is_active %}Active{% else %}Inactive{% endif %}</li>
+    {% empty %}
+      <li>No positions found.</li>
+    {% endfor %}
+  </ul>
+</div>
+{% endblock %}

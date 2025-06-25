@@ -10,6 +10,7 @@ from django.views import View
 
 from hr.forms import EmployeeForm
 from hr.models import Employee
+from hr.models import Department, Position
 
 
 def user_is_superadmin(user) -> bool:
@@ -78,3 +79,37 @@ class EmployeeDeleteView(UserPassesTestMixin, View):
 
     def test_func(self):
         return user_is_superadmin(self.request.user)
+
+
+
+class DepartmentAndPositionData(UserPassesTestMixin, View):
+    def get (self, request):
+        departments_with_managers = Department.objects.filter(
+            position__is_manager=True
+        ).order_by("name").distinct()
+
+        active_position_count = Position.objects.filter(is_active=True).count()
+
+        active_or_hr_positions = Position.objects.filter(
+            Q(is_active=True) | Q(department__name="HR")
+        )
+
+        department_names_with_managers = Department.objects.filter(
+            position__is_manager=True
+        ).values("name").distinct()
+
+        position_titles_and_activity = Position.objects.order_by("title").values("title", "is_active")
+
+        context = {
+            "departments_with_managers": departments_with_managers,
+            "active_position_count": active_position_count,
+            "active_or_hr_positions": active_or_hr_positions,
+            "department_names_with_managers": department_names_with_managers,
+            "position_titles_and_activity": position_titles_and_activity,
+        }
+
+        return render(request, "company_data.html", context)
+
+    def test_func(self):
+        return user_is_superadmin(self.request.user)
+
