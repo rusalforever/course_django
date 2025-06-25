@@ -2,7 +2,7 @@ from django.urls import path
 
 # from hr.views import generic_views as views
 from hr.views import class_views as views
-
+# from hr.views import department_and_position_data
 urlpatterns = [
     path("employees/", views.EmployeeListView.as_view(), name="employee_list"),
     path(
@@ -18,6 +18,8 @@ urlpatterns = [
         views.EmployeeDeleteView.as_view(),
         name="employee_delete",
     ),
+
+    path("company-data/", views.DepartmentAndPositionData.as_view(), name="company_data"),
 ]
 
 # from hr.views.function_views import (
