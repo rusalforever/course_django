@@ -26,7 +26,7 @@
       <label for="{{ form.employee.id_for_label }}" class="form-label">{{ form.employee.label }}</label>
       <select name="{{ form.employee.name }}" id="{{ form.employee.id_for_label }}" class="form-control">
         {% for choice in form.employee.field.choices %}
-          <option value="{{ choice.0 }}" {% if form.employee.value == choice.0 %}selected{% endif %}>{{ choice.1 }}</option>
+          <option value="{{ choice.0 }}" {% if form.employee.value|stringformat:"s" == choice.0|stringformat:"s" %}selected{% endif %}>{{ choice.1 }}</option>
         {% endfor %}
       </select>
 
@@ -36,6 +36,10 @@
           {% for error in form.employee.errors %}
             <p>{{ error }}</p>
           {% endfor %}
+            <div class="alert alert-danger mt-4" role="alert">
+              <h4 class="alert-heading">Employee is required</h4>
+              <p>{{ calculated_salary }}</p>
+            </div>
         </div>
       {% endif %}
     </div>
