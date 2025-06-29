@@ -6,6 +6,7 @@ from django.forms import ChoiceField
 
 from common.enums import WorkDayEnum
 from hr.models import Employee
+from django.core.exceptions import ValidationError
 
 
 WorkDayChoices = [(tag.name, tag.value) for tag in WorkDayEnum]
@@ -42,3 +43,29 @@ class SalaryForm(forms.Form):
                     choices=WorkDayChoices,
                     initial=WorkDayEnum.WORKING_DAY.name,
                 )
+
+    def clean_employee(self):
+        employee = self.cleaned_data.get('employee')
+        if not employee:
+            raise ValidationError('Employee is required')
+        return employee
+
+    def clean(self):
+        cleaned_data = super(SalaryForm, self).clean()
+
+        sick_day_count = 0
+        holiday_count = 0
+
+        for field_name, value in cleaned_data.items():
+            if field_name.startswith('day_'):
+                if value == WorkDayEnum.SICK_DAY.name:
+                    sick_day_count += 1
+                elif value == WorkDayEnum.HOLIDAY.name:
+                    holiday_count += 1
+
+        if sick_day_count > 5:
+            raise ValidationError("Sick days limit 5 is exceeded!")
+        if holiday_count > 3:
+            raise ValidationError("Holidays limit 3 is exceeded!")
+
+        return cleaned_data
