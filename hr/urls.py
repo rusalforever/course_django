@@ -18,6 +18,11 @@ urlpatterns = [
         views.EmployeeDeleteView.as_view(),
         name="employee_delete",
     ),
+    path(
+        "employees/homework_queryset",
+        views.HomeworkQueryset.as_view(),
+        name="employee_queryset",
+    ),
 ]
 
 # from hr.views.function_views import (
