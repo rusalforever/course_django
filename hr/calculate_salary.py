@@ -47,6 +47,12 @@ class CalculateMonthRateSalary(AbstractSalaryCalculate):
             {day: work_type for day, work_type in days_dict.items() if work_type == WorkDayEnum.SICK_DAY.name},
         )
 
+    @staticmethod
+    def _calculate_monthly_holidays(days_dict: dict[str, int]) -> int:
+        return len(
+            {day: work_type for day, work_type in days_dict.items() if work_type == WorkDayEnum.HOLIDAY.name},
+        )
+
     def _calculate_sick_daily_salary(self) -> int:
         return ceil(self._daily_salary * self.sick_days_multiplier)
 
