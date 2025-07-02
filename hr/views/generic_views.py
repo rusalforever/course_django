@@ -11,6 +11,7 @@ from django.views.generic import (
     UpdateView,
 )
 
+from hr import forms
 from hr.calculate_salary import CalculateMonthRateSalary
 from hr.forms import (
     EmployeeForm,
@@ -87,6 +88,7 @@ class SalaryCalculatorView(UserIsAdminMixin, FormView):
         salary = calculator.calculate_salary(days_dict=days)
 
         return render(
+
             request=self.request,
             template_name=self.template_name,
             context={

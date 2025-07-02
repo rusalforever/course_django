@@ -2,6 +2,7 @@ import calendar
 from datetime import date
 
 from django import forms
+from django.core.exceptions import ValidationError
 from django.forms import ChoiceField
 
 from common.enums import WorkDayEnum
@@ -42,3 +43,35 @@ class SalaryForm(forms.Form):
                     choices=WorkDayChoices,
                     initial=WorkDayEnum.WORKING_DAY.name,
                 )
+
+    def clean_employee(self):
+        employee = self.cleaned_data.get('employee')
+        if not employee:
+            raise ValidationError("Employee must be selected.")
+        return employee
+
+    def clean(self):
+        cleaned_data = super().clean()
+        days_dict = {
+            key: value
+            for key, value in cleaned_data.items()
+            if key.startswith("day_")
+        }
+
+        sick_days = len([
+            val for val in days_dict.values()
+            if val == WorkDayEnum.SICK_DAY.name
+        ])
+
+        holidays = len([
+            val for val in days_dict.values()
+            if val == WorkDayEnum.HOLIDAY.name
+        ])
+
+        if sick_days > 5:
+            raise ValidationError("You cannot have more than 5 sick days.")
+
+        if holidays > 3:
+            raise ValidationError("You cannot have more than 3 holidays.")
+
+        return cleaned_data
