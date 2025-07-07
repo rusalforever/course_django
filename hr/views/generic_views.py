@@ -9,7 +9,7 @@ from django.views.generic import (
     DetailView,
     FormView,
     ListView,
-    UpdateView,
+    UpdateView, TemplateView,
 )
 
 from hr.calculate_salary import CalculateMonthRateSalary
@@ -101,3 +101,12 @@ class SalaryCalculatorView(UserIsAdminMixin, FormView):
                 "calculated_salary": salary,
             },
         )
+
+class TestExceptionView(TemplateView):
+    template_name = "test_exception.html"
+
+    def get(self, request, *args, **kwargs):
+        if request.GET.get("trigger_exception"):
+            raise Exception("Test Exception")
+
+        return render(request, self.template_name)

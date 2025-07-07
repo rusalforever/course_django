@@ -2,7 +2,6 @@ from django.urls import path
 
 from hr.views import generic_views as views
 
-
 urlpatterns = [
     path("employees/", views.EmployeeListView.as_view(), name="employee_list"),
     path(
@@ -27,5 +26,10 @@ urlpatterns = [
         "salary-calculator/",
         views.SalaryCalculatorView.as_view(),
         name="salary_calculator",
+    ),
+    path(
+        "test-exception/",
+        views.TestExceptionView.as_view(),
+        name="test_exception",
     ),
 ]
