@@ -5,6 +5,7 @@ from hr.views import class_views as views
 
 urlpatterns = [
     path("employees/", views.EmployeeListView.as_view(), name="employee_list"),
+    path("employees/detail/<int:pk>", views.EmployeeDetailView.as_view(), name="detail"),
     path(
         "employees/create/", views.EmployeeCreateView.as_view(), name="employee_create"
     ),
