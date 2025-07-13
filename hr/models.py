@@ -7,7 +7,7 @@ from django.utils.translation import gettext_lazy as _
 
 
 class Company(models.Model):
-    name = models.CharField(max_length=100)
+    name = models.CharField(max_length=100, verbose_name=_("Company name"))
     address = models.CharField(max_length=200)
     email = models.EmailField()
     tax_code = models.CharField(max_length=200)
@@ -22,7 +22,7 @@ class Company(models.Model):
 
 
 class Department(models.Model):
-    name = models.CharField(max_length=200)
+    name = models.CharField(max_length=200, verbose_name=_('Department name'))
     parent_department = models.ForeignKey(
         'self', on_delete=models.SET_NULL, null=True, blank=True,
     )
@@ -32,7 +32,7 @@ class Department(models.Model):
 
 
 class Position(models.Model):
-    title = models.CharField(verbose_name=_('Title'), max_length=200)
+    title = models.CharField(verbose_name=_('Title'), max_length=250)
     department = models.ForeignKey('Department', on_delete=models.CASCADE)
     is_manager = models.BooleanField(default=False)
     is_active = models.BooleanField(default=True)

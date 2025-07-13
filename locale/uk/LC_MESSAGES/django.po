@@ -8,7 +8,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: PACKAGE VERSION\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2024-05-07 15:48+0300\n"
+"POT-Creation-Date: 2025-07-13 15:19+0300\n"
 "PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
 "Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
 "Language-Team: LANGUAGE <LL@li.org>\n"
@@ -21,11 +21,19 @@ msgstr ""
 "100 > 14) ? 1 : n % 1 == 0 && (n % 10 ==0 || (n % 10 >=5 && n % 10 <=9) || "
 "(n % 100 >=11 && n % 100 <=14 )) ? 2: 3);\n"
 
-#: hr/models.py:33
+#: hr/models.py:10
+msgid "Company name"
+msgstr "Ім'я компанії"
+
+#: hr/models.py:25
+msgid "Department name"
+msgstr "Назва департаменту"
+
+#: hr/models.py:35
 msgid "Title"
 msgstr "Назва"
 
-#: hr/models.py:37
+#: hr/models.py:39 templates/employee_profile.html:76
 #, fuzzy
 #| msgid "Position"
 msgid "Job Description"
@@ -34,6 +42,51 @@ msgstr "Посада"
 #: templates/base.html:29
 msgid "Change Language"
 msgstr "Змінити мову"
+
+#: templates/employee_confirm_delete.html:5
+#, fuzzy
+#| msgid "Delete"
+msgid "Confirm Delete"
+msgstr "Видалити"
+
+#: templates/employee_confirm_delete.html:6
+msgid "Are you sure you want to delete"
+msgstr "Ви впевнені що хочете видалити"
+
+#: templates/employee_confirm_delete.html:9 templates/employee_list.html:49
+#: templates/employee_profile.html:90
+msgid "Delete"
+msgstr "Видалити"
+
+#: templates/employee_confirm_delete.html:10
+msgid "Cancel"
+msgstr "Відхилити"
+
+#: templates/employee_form.html:9
+msgid "Username:"
+msgstr "Ім'я користувача"
+
+#: templates/employee_form.html:19
+#, fuzzy
+#| msgid "First Name"
+msgid "First Name:"
+msgstr "Ім'я"
+
+#: templates/employee_form.html:29
+#, fuzzy
+#| msgid "Last Name"
+msgid "Last Name:"
+msgstr "Прізвище"
+
+#: templates/employee_form.html:49
+#, fuzzy
+#| msgid "Position"
+msgid "Position:"
+msgstr "Посада"
+
+#: templates/employee_form.html:65
+msgid "Save"
+msgstr "Зберегти"
 
 #: templates/employee_list.html:10
 msgid "Create New Employee"
@@ -55,7 +108,7 @@ msgstr "Прізвище"
 msgid "Email"
 msgstr "Електронна пошта"
 
-#: templates/employee_list.html:35
+#: templates/employee_list.html:35 templates/employee_profile.html:52
 msgid "Position"
 msgstr "Посада"
 
@@ -63,17 +116,57 @@ msgstr "Посада"
 msgid "Actions"
 msgstr ""
 
-#: templates/employee_list.html:48
+#: templates/employee_list.html:48 templates/employee_profile.html:89
 msgid "Update"
 msgstr "Змінити"
-
-#: templates/employee_list.html:49
-msgid "Delete"
-msgstr "Видалити"
 
 #: templates/employee_list.html:50
 msgid "View"
 msgstr "Дивитись"
+
+#: templates/employee_profile.html:9
+msgid "Username"
+msgstr "Ім'я користувача"
+
+#: templates/employee_profile.html:15
+#, fuzzy
+#| msgid "First Name"
+msgid "First name"
+msgstr "Ім'я"
+
+#: templates/employee_profile.html:21
+#, fuzzy
+#| msgid "Last Name"
+msgid "Last name"
+msgstr "Прізвище"
+
+#: templates/employee_profile.html:27
+msgid "Birth day"
+msgstr "Дата народження"
+
+#: templates/employee_profile.html:39
+msgid "Phone number"
+msgstr "Номер телефону"
+
+#: templates/employee_profile.html:45
+msgid "Is staff"
+msgstr "Чи є персоналом"
+
+#: templates/employee_profile.html:58
+msgid "Position department"
+msgstr "Посада відділу"
+
+#: templates/employee_profile.html:64
+msgid "Hire day"
+msgstr "Найнятий"
+
+#: templates/employee_profile.html:70
+msgid "Data joined"
+msgstr "Приєднався"
+
+#: templates/employee_profile.html:82
+msgid "Is active"
+msgstr "Активний"
 
 #: templates/home.html:5
 msgid "Home"
