@@ -1,5 +1,6 @@
 import logging
 
+from django.http import HttpResponseForbidden, HttpResponse
 from django.utils.deprecation import MiddlewareMixin
 
 from general.models import RequestStatistics
@@ -28,3 +29,10 @@ class RequestStatisticsMiddleware(MiddlewareMixin):
 
             stats.requests += 1
             stats.save()
+    def process_exception(self, request, exception):
+        stats, _ = RequestStatistics.objects.get_or_create(user=request.user)
+        print("stats before is", stats.exception)
+        stats.exception += 1
+        stats.save()
+        print("stats after is", stats.exception)
+        return HttpResponse(exception)
