@@ -7,10 +7,10 @@ from django.utils.translation import gettext_lazy as _
 
 
 class Company(models.Model):
-    name = models.CharField(max_length=100)
-    address = models.CharField(max_length=200)
-    email = models.EmailField()
-    tax_code = models.CharField(max_length=200)
+    name = models.CharField(verbose_name=_('Name'), max_length=100)
+    address = models.CharField(verbose_name=_('Address'), max_length=200)
+    email = models.EmailField(verbose_name=_('Email'))
+    tax_code = models.CharField(verbose_name=_('Tax Code'), max_length=200)
 
     def __str(self):
         return self.name
@@ -22,9 +22,10 @@ class Company(models.Model):
 
 
 class Department(models.Model):
-    name = models.CharField(max_length=200)
+    name = models.CharField(verbose_name=_('Name'), max_length=200)
     parent_department = models.ForeignKey(
         'self', on_delete=models.SET_NULL, null=True, blank=True,
+        verbose_name=_('Parent Department'),
     )
 
     def __str__(self):
@@ -33,11 +34,11 @@ class Department(models.Model):
 
 class Position(models.Model):
     title = models.CharField(verbose_name=_('Title'), max_length=200)
-    department = models.ForeignKey('Department', on_delete=models.CASCADE)
-    is_manager = models.BooleanField(default=False)
-    is_active = models.BooleanField(default=True)
+    department = models.ForeignKey('Department', on_delete=models.CASCADE, verbose_name=_('Department'))
+    is_manager = models.BooleanField(default=False, verbose_name=_('Is Manager'))
+    is_active = models.BooleanField(default=True, verbose_name=_('Is Active'))
     job_description = models.CharField(verbose_name=_('Job Description'), max_length=500, default='')
-    monthly_rate = models.IntegerField(default=0)
+    monthly_rate = models.IntegerField(default=0, verbose_name=_('Monthly Rate'))
 
     def save(self, *args, **kwargs):
         if self.is_manager:
