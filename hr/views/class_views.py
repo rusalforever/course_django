@@ -1,3 +1,4 @@
+from django.core.paginator import Paginator, EmptyPage, PageNotAnInteger
 from django.contrib.auth.mixins import UserPassesTestMixin
 from django.db.models import Q
 from django.shortcuts import (
@@ -19,18 +20,33 @@ def user_is_superadmin(user) -> bool:
 class EmployeeListView(View):
     def get(self, request):
         search = request.GET.get("search", "")
+        page = request.GET.get("page", 1)
         employees = Employee.objects.all()
 
         if search:
             employees = employees.filter(
                 Q(first_name__icontains=search)
                 | Q(last_name__icontains=search)
-                | Q(position__title__icontains=search),
+                | Q(position__title__icontains=search)
+                | Q(email__icontains=search)
             )
 
-        context = {"employees": employees}
-        return render(request, "employee_list.html", context)
+        # Paginate
+        paginator = Paginator(employees, 5)
+        try:
+            employees_page = paginator.page(page)
+        except PageNotAnInteger:
+            employees_page = paginator.page(1)
+        except EmptyPage:
+            employees_page = paginator.page(paginator.num_pages)
 
+        context = {"employees": employees_page}
+        return render(request, "employee_list.html", context)
+class EmployeeDetailView(View):
+    def get(self, request, pk):
+        employee = get_object_or_404(Employee, pk=pk)
+        context = {"employee": employee}
+        return render(request, "detail.html", context)
 
 class EmployeeCreateView(UserPassesTestMixin, View):
     def get(self, request):

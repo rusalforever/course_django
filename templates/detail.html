@@ -1,0 +1,21 @@
+{% extends 'base.html' %}
+
+{% block content %}
+    <div>
+
+        <div>
+            Email: {{ employee.email }} <br />
+            First Name: {{ employee.fist_name }}  <br />
+            Last Name: {{ employee.last_name }}  <br />
+            User Name: {{ employee.username }}  <br />
+            Position title: {{ employee.username }}  <br />
+        </div>
+
+        <div style="margin-top: 2rem">
+            {% if request.user.is_superuser %}
+              <a href="{% url 'employee_update' employee.pk %}" class="btn btn-primary">Update</a>
+              <a href="{% url 'employee_delete' employee.pk %}" class="btn btn-danger">Delete</a>
+            {% endif %}
+        </div>
+    </div>
+{% endblock %}
