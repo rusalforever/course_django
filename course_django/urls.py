@@ -27,3 +27,8 @@ urlpatterns = [
     # Examples
     path("examples/", include("examples.urls")),
 ]
+
+urlpatterns += [
+    path('hr/', include(('hr.urls','hr'), 'hr')),
+    path('i18n/', include('django.conf.urls.i18n')),
+]

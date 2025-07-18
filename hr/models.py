@@ -1,5 +1,6 @@
 from django.contrib.auth.models import AbstractUser
 from django.core.exceptions import ValidationError
+from django.utils.translation import gettext_lazy as _
 from django.db import models
 import datetime
 
@@ -19,7 +20,8 @@ class Company(models.Model):
 
 
 class Department(models.Model):
-    name = models.CharField(max_length=200)
+    name = models.CharField(max_length=200, verbose_name=_("Name"))
+
     parent_department = models.ForeignKey(
         "self", on_delete=models.SET_NULL, null=True, blank=True
     )
@@ -29,11 +31,11 @@ class Department(models.Model):
 
 
 class Position(models.Model):
-    title = models.CharField(max_length=200)
+    title = models.CharField(max_length=200, verbose_name=_("Title"))
     department = models.ForeignKey("Department", on_delete=models.CASCADE)
     is_manager = models.BooleanField(default=False)
     is_active = models.BooleanField(default=True)
-    job_description = models.CharField(max_length=500, default="")
+    job_description = models.CharField(max_length=500, default="", verbose_name=_("Job Description"))
     monthly_rate = models.IntegerField(default=0)
 
     def save(self, *args, **kwargs):
@@ -60,7 +62,7 @@ class Employee(AbstractUser):
     hire_date = models.DateField(null=True, blank=True)
     birth_date = models.DateField(null=True, blank=True)
     position = models.ForeignKey(
-        "Position", on_delete=models.SET_NULL, null=True, blank=True
+        "Position", on_delete=models.SET_NULL, null=True, blank=True, verbose_name=_("Position")
     )
     phone_number = models.CharField(max_length=151, default="")
 
