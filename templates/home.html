@@ -6,8 +6,12 @@
 
 {% block content %}
     <div class="header">
-        <img src="{% static 'img/logo.png' %}" alt="Logo">
-        <h1>Welcome to HR System</h1>
+        {% if company.logo %}
+            <img src="{{ company.logo.url }}" alt="Company Logo">
+        {% else %}
+            <img src="{% static 'img/logo.png' %}" alt="Logo">
+        {% endif %}
+            <h1>Welcome to HR System</h1>
     </div>
     <div class="jumbotron">
         <h1 class="display-4">{% trans 'Welcome!' %}</h1>
