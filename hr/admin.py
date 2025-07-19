@@ -6,7 +6,14 @@ from hr.models import (
     Department,
     Employee,
     Position,
+    Company,
 )
+
+
+@admin.register(Company)
+class CompanyAdmin(admin.ModelAdmin):
+    list_display = ('name', 'email', 'tax_code')
+    fields = ('name', 'address', 'email', 'tax_code', 'logo')
 
 
 @admin.register(Department)
