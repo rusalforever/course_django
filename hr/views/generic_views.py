@@ -82,7 +82,7 @@ class EmployeeProfileView(UserIsAdminMixin, DetailView):
 
         if not employee:
             employee = get_object_or_404(Employee, pk=employee_id)
-            cache.set(f'employee_{employee_id}', employee, timeout=5 * 60)
+            cache.set(f'employee_{employee_id}', employee, timeout=3 * 60)
 
         return employee
 
