@@ -1,7 +1,9 @@
 {% extends "base.html" %}
+{% load i18n %}
 
 {% block content %}
 <div class="container mt-5">
+    <h1>{% trans 'Employee Details' %}</h1>
     <form method="post" class="form">
         {% csrf_token %}
 

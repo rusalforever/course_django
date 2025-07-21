@@ -22,7 +22,7 @@ class Company(models.Model):
 
 
 class Department(models.Model):
-    name = models.CharField(max_length=200)
+    name = models.CharField(max_length=200, verbose_name=_('Department Name'))
     parent_department = models.ForeignKey(
         'self', on_delete=models.SET_NULL, null=True, blank=True,
     )
