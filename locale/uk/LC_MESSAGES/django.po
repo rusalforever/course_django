@@ -94,3 +94,21 @@ msgstr "Тут можна керувати співробітниками і н�
 #: templates/home.html:15
 msgid "Employee List"
 msgstr "Список працівників"
+
+msgid "Employee Details"
+msgstr "Деталі робітника"
+
+msgid "Cancel"
+msgstr "Відміна"
+
+msgid "Are you sure you want to delete"
+msgstr "Ви справді хочете видалити"
+
+msgid "Confirm Delete"
+msgstr "Підтвердження видалення"
+
+msgid "Username"
+msgstr "Ім'я користувача"
+
+msgid "Save"
+msgstr "Зберегти"
