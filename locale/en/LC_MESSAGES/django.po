@@ -89,3 +89,21 @@ msgstr ""
 #: templates/home.html:15
 msgid "Employee List"
 msgstr ""
+
+msgid "Employee Details"
+msgstr ""
+
+msgid "Cancel"
+msgstr ""
+
+msgid "Are you sure you want to delete"
+msgstr ""
+
+msgid "Confirm Delete"
+msgstr ""
+
+msgid "Username"
+msgstr ""
+
+msgid "Save"
+msgstr ""
