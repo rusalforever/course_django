@@ -9,10 +9,12 @@ from hr.api_views import (
     EmployeeViewSet,
     PositionViewSet,
     SalaryCalculatorView,
+    DepartmentViewSet,
 )
 
 
 router = DefaultRouter()
+router.register(r'departments', DepartmentViewSet)
 router.register(r'employees', EmployeeViewSet)
 router.register(r'positions', PositionViewSet)
 
