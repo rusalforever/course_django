@@ -8,13 +8,27 @@ from hr.calculate_salary import CalculateMonthRateSalary
 from hr.models import (
     Employee,
     Position,
+    Department,
 )
 from hr.pydantic_models import WorkingDays
 from hr.serializers import (
     EmployeeSerializer,
     PositionSerializer,
     SalarySerializer,
+    DepartmentSerializer,
 )
+
+
+class DepartmentViewSet(viewsets.ModelViewSet):
+    queryset = Department.objects.all()
+    serializer_class = DepartmentSerializer
+
+    @action(detail=True, methods=['get'])
+    def employee_count(self, request, pk=None):
+        department = self.get_object()
+        positions = Position.objects.filter(department=department)
+        count = Employee.objects.filter(position__in=positions).count()
+        return Response({'employee_count': count})
 
 
 class EmployeeViewSet(viewsets.ModelViewSet):
