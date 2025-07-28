@@ -15,14 +15,18 @@ from django.views.generic import (
     UpdateView,
 )
 
+from rest_framework import viewsets
+from rest_framework.decorators import action
+from rest_framework.response import Response
+
 from hr.calculate_salary import CalculateMonthRateSalary
 from hr.forms import (
     EmployeeForm,
     SalaryForm,
 )
 from hr.mixins import UserIsAdminMixin
-from hr.models import Employee
-
+from hr.models import Employee, Department
+from hr.serializers import DepartmentSerializer
 
 class EmployeeListView(LoginRequiredMixin, ListView):
     model = Employee
@@ -121,3 +125,14 @@ class SalaryCalculatorView(UserIsAdminMixin, FormView):
                 'calculated_salary': salary,
             },
         )
+
+class DepartmentViewSet(viewsets.ModelViewSet):
+    queryset = Department.objects.all()
+    serializer_class = DepartmentSerializer
+
+    @action(detail=True, methods=['get'])
+    def employee_count(self, request, pk=None):
+        department = self.get_object()
+        positions = department.position_set.all()
+        employee_total = Employee.objects.filter(position__in=positions).count()
+        return Response({'employee_count': employee_total})

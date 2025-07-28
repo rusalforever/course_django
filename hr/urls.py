@@ -1,8 +1,12 @@
-from django.urls import path
+from django.urls import path, include
 from django.views.decorators.cache import cache_page
+# from rest_framework.routers import DefaultRouter
+from rest_framework import routers
 
 from hr.views import generic_views as views
 
+router = routers.DefaultRouter()
+router.register(r'departments', views.DepartmentViewSet, basename='departments')
 
 urlpatterns = [
     path('employees/', cache_page(60, cache='my_key', key_prefix='employee_list')(views.EmployeeListView.as_view()),
@@ -31,5 +35,8 @@ urlpatterns = [
         'salary-calculator/',
         views.SalaryCalculatorView.as_view(),
         name='salary_calculator',
+    ),
+    path(
+        '', include(router.urls)
     ),
 ]

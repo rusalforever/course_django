@@ -28,7 +28,7 @@ from general.views import HomeViev
 
 
 urlpatterns = [
-    path('api/hr/', include(('hr.api_urls', 'hr'), namespace='api-hr')),
+    path('api/hr/', include(('hr.urls', 'hr'), namespace='api-hr')),
 ]
 
 urlpatterns += i18n_patterns(
