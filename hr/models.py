@@ -1,6 +1,7 @@
 from django.contrib.auth.models import AbstractUser
 from django.core.exceptions import ValidationError
 from django.db import models
+from django.db.models import ImageField
 from django.utils.functional import cached_property
 from django.core.cache import cache, caches
 # from django.utils.translation import gettext as _
@@ -12,6 +13,7 @@ class Company(models.Model):
     address = models.CharField(max_length=200)
     email = models.EmailField()
     tax_code = models.CharField(max_length=200)
+    image = ImageField(upload_to='img/company/', null=True, blank=True)
 
     def __str(self):
         return self.name
@@ -46,6 +48,10 @@ class Position(models.Model):
     is_active = models.BooleanField(default=True)
     job_description = models.CharField(verbose_name=_("Job Description"), max_length=500, default="")
     monthly_rate = models.IntegerField(default=0)
+
+    @cached_property
+    def position_count(self):
+        return Position.objects.filter(department=self.department, is_active=True).count()
 
     def save(self, *args, **kwargs):
         if self.is_manager:

@@ -30,8 +30,14 @@ class EmployeeListView(LoginRequiredMixin, ListView):
     context_object_name = 'employees'
 
     def get_queryset(self):
+        search = self.request.GET.get('search', '').strip()
+        cache_key = f'employees_list_{search}'
+        cached_queryset = cache.get(cache_key)
+
+        if cached_queryset is not None:
+            return cached_queryset
+
         queryset = super().get_queryset()
-        search = self.request.GET.get('search', '')
 
         if search:
             queryset = queryset.filter(
@@ -40,6 +46,10 @@ class EmployeeListView(LoginRequiredMixin, ListView):
                 | Q(position__title__icontains=search)
                 | Q(email__icontains=search),
             )
+
+        result = list(queryset.select_related('position'))
+        cache.set(cache_key, result, timeout=180)
+
         return queryset
 
 
