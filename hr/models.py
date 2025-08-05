@@ -12,6 +12,7 @@ class Company(models.Model):
     address = models.CharField(max_length=200)
     email = models.EmailField()
     tax_code = models.CharField(max_length=200)
+    logo = models.ImageField(upload_to='logos/', null=True, blank=True, default='logos/default_logo.png')
 
     def __str(self):
         return self.name
@@ -24,6 +25,16 @@ class Company(models.Model):
         if not self.pk and Company.objects.exists():
             raise ValidationError("There can be only one Company instance")
         return super(Company, self).save(*args, **kwargs)
+
+    @property
+    def logo_url(self):
+        """Return logo url or default one"""
+        if self.logo and hasattr(self.logo, 'url'):
+            try:
+                return self.logo.url
+            except ValueError:
+                 pass
+        return '/media/logos/default_logo.png'
 
 
 class Department(models.Model):
@@ -77,8 +88,32 @@ class Employee(AbstractUser):
         blank=True,
     )
     phone_number = models.CharField(max_length=151, default="")
-    avatar = models.ImageField(upload_to='avatars/', null=True, blank=True)
+    avatar = models.ImageField(
+        upload_to='avatars/',
+        null=True,
+        blank=True,
+        default='avatars/default_avatar.png',
+    )
     cv = models.FileField(upload_to='cvs/', null=True, blank=True, help_text='PDF, DOC, or DOCX')
+    @property
+    def avatar_url(self):
+        """Return avatar url or default one"""
+        if self.avatar and hasattr(self.avatar, 'url'):
+            try:
+                return self.avatar.url
+            except ValueError:
+                 pass
+        return '/media/avatars/default_avatar.png'
+
+    @property
+    def cv_url(self):
+        """Return cv url or default one"""
+        if self.cv and hasattr(self.cv, 'url'):
+            try:
+                return self.cv.url
+            except ValueError:
+                 pass
+        return '/media/cvs/default_cv.pdf'
 
     def __str__(self):
         return f'{self.first_name} {self.last_name} - {self.position or ""}'
