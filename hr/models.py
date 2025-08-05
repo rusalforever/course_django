@@ -77,6 +77,11 @@ class Position(models.Model):
     def __str__(self):
         return self.title
 
+    @cached_property
+    def position_count(self):
+        """Return number of positions in all departments"""
+        return Position.objects.count()
+
 
 class Employee(AbstractUser):
     hire_date = models.DateField(null=True, blank=True)
