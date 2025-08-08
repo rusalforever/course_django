@@ -1,4 +1,5 @@
 import datetime
+from http.client import responses
 
 from django.core.cache import cache
 from django.contrib import messages
@@ -64,6 +65,16 @@ class EmployeeUpdateView(UserIsAdminMixin, UpdateView):
     form_class = EmployeeForm
     template_name = 'employee_form.html'
     success_url = reverse_lazy('hr:employee_list')
+
+    def form_valid(self, form):
+        response = super().form_valid(form)
+        messages.success(self.request, "Employee updated successfully.")
+        return response
+
+    def form_invalid(self, form):
+        response = super().form_invalid(form)
+        messages.error(self.request, "Error updating employee")
+        return response
 
 
 class EmployeeDeleteView(UserIsAdminMixin, DeleteView):
