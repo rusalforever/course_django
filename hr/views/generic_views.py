@@ -20,7 +20,7 @@ from hr.forms import (
     EmployeeForm,
     SalaryForm,
 )
-from hr.mixins import UserIsAdminMixin
+from hr.mixins import UserIsAdminMixin, EmployeeHasPositionMixin
 from hr.models import Employee
 
 
@@ -72,7 +72,7 @@ class EmployeeDeleteView(UserIsAdminMixin, DeleteView):
     success_url = reverse_lazy('hr:employee_list')
 
 
-class EmployeeProfileView(UserIsAdminMixin, DetailView):
+class EmployeeProfileView(UserIsAdminMixin, EmployeeHasPositionMixin, DetailView):
     model = Employee
     template_name = 'employee_profile.html'
 
