@@ -10,3 +10,11 @@ class IsNotRussianEmail(permissions.BasePermission):
         if request.user and request.user.email:
             return not request.user.email.endswith('.ru')
         return False
+
+
+class HasPosition(permissions.BasePermission):
+    """Allows access only to Employees with a position."""
+    def has_permission(self, request, view):
+        if request.user.position:
+            return True
+        return False
