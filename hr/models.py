@@ -5,6 +5,7 @@ from django.utils.functional import cached_property
 from django.core.cache import cache, caches
 # from django.utils.translation import gettext as _
 from django.utils.translation import gettext_lazy as _
+from django.db.models.signals import pre_save
 
 
 class Company(models.Model):
