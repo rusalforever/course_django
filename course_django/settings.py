@@ -37,10 +37,11 @@ INSTALLED_APPS = [
     'django.contrib.sessions',
     'django.contrib.messages',
     'django.contrib.staticfiles',
-    'hr',
+
     'general',
     'chat',
     'examples',
+    'hr.apps.HrConfig',
 ]
 
 MIDDLEWARE = [
