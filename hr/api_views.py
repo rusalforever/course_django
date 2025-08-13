@@ -7,13 +7,14 @@ from rest_framework.views import APIView
 from hr.calculate_salary import CalculateMonthRateSalary
 from hr.models import (
     Employee,
-    Position,
+    Position, Department,
 )
 from hr.pydantic_models import WorkingDays
 from hr.serializers import (
     EmployeeSerializer,
     PositionSerializer,
     SalarySerializer,
+    DepartmentSerializer,
 )
 
 
@@ -39,6 +40,15 @@ class EmployeeViewSet(viewsets.ModelViewSet):
         count = Employee.objects.filter(position=employee.position).count()
         return Response({'position_count': count})
 
+class DepartmentViewSet(viewsets.ModelViewSet):
+    queryset = Department.objects.all()
+    serializer_class = DepartmentSerializer
+
+    @action(detail=True, methods=['get'])
+    def employee_count(self, request, pk=None):
+        department = self.get_object()
+        count_emp = Employee.objects.filter(position__department=department).count()
+        return Response({'employee_count': count_emp})
 
 class PositionViewSet(viewsets.ModelViewSet):
     queryset = Position.objects.all()
