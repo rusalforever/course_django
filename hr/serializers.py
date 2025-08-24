@@ -4,7 +4,7 @@ from hr.models import (
     Employee,
     Position,
 )
-from hr.validators import validate_positive
+from hr.validators import validate_positive, validate_max_holiday_days
 
 
 class EmployeeSerializer(serializers.ModelSerializer):
@@ -21,8 +21,8 @@ class PositionSerializer(serializers.ModelSerializer):
 
 class SalarySerializer(serializers.Serializer):
     employee = serializers.PrimaryKeyRelatedField(queryset=Employee.objects.all())
-    working_days = serializers.IntegerField(validators=[validate_positive])
-    holiday_days = serializers.IntegerField()
+    working_days = serializers.IntegerField(validators=[validate_positive], max_value=31)
+    holiday_days = serializers.IntegerField(validators=[validate_max_holiday_days])
     sick_days = serializers.IntegerField(default=0, max_value=4)
     vacation_days = serializers.IntegerField(default=0)
 
@@ -42,5 +42,13 @@ class SalarySerializer(serializers.Serializer):
         Checks that the number of sick days does not exceed 3.
         """
         if value > 3:
-            raise serializers.ValidationError('The number of sick days cannot be more than 3.')
+            raise serializers.ValidationError("Sick days, can't be more 3.")
+        return value
+
+    def validate_vacation_days(self, value):
+        """
+        Checks that the number of vacation days does not exceed 5.
+        """
+        if value > 5:
+            raise serializers.ValidationError("Vacation days, can't be more 5.")
         return value
