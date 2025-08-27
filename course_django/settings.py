@@ -120,7 +120,7 @@ DATABASES = {
         'NAME': 'course_db',
         'USER': 'course_user',
         'PASSWORD': 'course_password',
-        'HOST': 'db',  # назва сервісу PostgreSQL у docker-compose
+        'HOST': '127.0.0.1',
         'PORT': 5432,
     },
 }
