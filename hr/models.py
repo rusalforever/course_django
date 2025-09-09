@@ -39,3 +39,4 @@ class Employee(AbstractUser):
     position = models.ForeignKey(
         "Position", on_delete=models.SET_NULL, null=True, blank=True
     )
+    email = models.EmailField(max_length=254, unique=True)

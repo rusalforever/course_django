@@ -1,0 +1,24 @@
+{% extends 'base.html' %}
+
+{% block title %}Employee Details{% endblock title %}
+
+{% block content %}
+<table class="table">
+    <thead>
+      <tr>
+        <th>Employee ID</th>
+        <th>Username</th>
+        <th>Email</th>
+        <th>Date Joined</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr>
+        <td>{{ employee.id }}</td>
+        <td>{{ employee.username }}</td>
+        <td>{{ employee.email }}</td>
+        <td>{{ employee.date_joined }}</td>
+      </tr>
+    </tbody>
+  </table>
+{% endblock content %}
