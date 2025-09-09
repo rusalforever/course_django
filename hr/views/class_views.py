@@ -7,6 +7,7 @@ from django.shortcuts import (
 )
 from django.urls import reverse
 from django.views import View
+from django.core.paginator import Paginator
 
 from hr.forms import EmployeeForm
 from hr.models import Employee
@@ -25,10 +26,15 @@ class EmployeeListView(View):
             employees = employees.filter(
                 Q(first_name__icontains=search)
                 | Q(last_name__icontains=search)
-                | Q(position__title__icontains=search),
+                | Q(position__title__icontains=search)
+                | Q(email__icontains=search)
             )
 
-        context = {"employees": employees}
+        paginator = Paginator(employees, 10)
+        page_number = request.GET.get("page")
+        page_obj = paginator.get_page(page_number)
+
+        context = {"page_obj": page_obj}
         return render(request, "employee_list.html", context)
 
 
@@ -75,6 +81,15 @@ class EmployeeDeleteView(UserPassesTestMixin, View):
         employee = get_object_or_404(Employee, pk=pk)
         employee.delete()
         return redirect(reverse("employee_list"))
+
+    def test_func(self):
+        return user_is_superadmin(self.request.user)
+
+class EmployeeDetailView(UserPassesTestMixin, View):
+    def get(self, request, pk):
+        employee = get_object_or_404(Employee, pk=pk)
+        print(f"Employee dict: {employee.__dict__}")
+        return render(request, "employee_details.html", {"employee": employee})
 
     def test_func(self):
         return user_is_superadmin(self.request.user)
